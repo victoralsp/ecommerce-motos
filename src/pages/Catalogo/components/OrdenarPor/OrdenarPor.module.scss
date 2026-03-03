@@ -25,6 +25,10 @@
             font-weight: 600;
             margin-left: .5em;
             padding-right: .3em;
+
+            option {
+                color: var(--dark-color-padrao);
+            }
         }
     }
 }

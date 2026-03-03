@@ -1,5 +1,5 @@
 import React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import styles from "./Catalogo.module.scss";
 import Header from "../../components/Shared/Header/Header.jsx";
 import Breadcrumbs from "../../components/Shared/Breadcrumbs/Breadcrumbs.jsx";
@@ -78,6 +78,35 @@ useEffect(() => {
 }, [termoBusca, filtroNovas, filtroUsadas]);
 
 
+    const [opcaoSelecionada, setOpcaoSelecionada] = useState('maisRelevantes')
+    console.log(opcaoSelecionada)
+
+    const produtosOrdenados = useMemo(() => {
+        const listaParaOrdenar = [...DadosProdutos.produtos]
+
+        switch (opcaoSelecionada) {
+          case 'menorPreco':
+            return listaParaOrdenar.sort((a,b) => a.valor - b.valor)
+            
+          case 'maiorPreco':
+            return listaParaOrdenar.sort((a,b) => b.valor - a.valor)
+
+          case 'maisRecentes': 
+            return listaParaOrdenar.sort((a,b) => 
+              new Date(b.data_publicacao) - new Date (a.data_publicacao)
+            )
+
+          default:
+            console.log(opcaoSelecionada)
+            return listaParaOrdenar
+        }
+        
+        
+    }, [opcaoSelecionada, DadosProdutos])
+    console.log(produtosOrdenados)
+
+
+
   const produtosLength = produtosExibidos.length;
 
   return (
@@ -110,7 +139,10 @@ useEffect(() => {
                     <div className={styles.containerFiltrosEsquerda}>
                       <ResultadosEncontrados lengthDadosProdutos={produtosLength} />
                       <span>/</span>
-                      <OrdenarPor />
+                      <OrdenarPor 
+                        opcaoSelecionada={opcaoSelecionada}
+                        ordenarPor={setOpcaoSelecionada}
+                      />
                     </div>
 
                     <div className={styles.containerFiltrosDireita}>
@@ -124,8 +156,8 @@ useEffect(() => {
                 </section>
 
                 <section className={styles.containerCardProdutos}>
-                  {produtosExibidos.length > 0 ? (
-                    produtosExibidos.map((produto) => (
+                  { produtosOrdenados && produtosOrdenados.length > 0 ? (
+                    produtosOrdenados.map((produto) => (
                       <CardProdutos
                         key={produto.id}
                         infosProduto={produto}
