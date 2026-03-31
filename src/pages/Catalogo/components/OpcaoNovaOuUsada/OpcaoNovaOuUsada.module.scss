@@ -1,38 +1,77 @@
 .opcaoNovaOuUsada {
     display: flex;
     flex-direction: column;
-    margin: 1.5em 0;
 
     h3 {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
         letter-spacing: .5px;
-        margin: .5em 0;
+        margin: .5em 0 1em 0;
         font-family: "Montserrat", sans-serif;
+        color: var(--light-color-padrao);
     }
 
-    div {
+    .checkboxGroup {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: .5em;
-        font-family: 'LatoHeavy', sans-serif;
-        padding: 0 .3em;
-        margin: .2em 0;
-
-        input[type="checkbox"] {
-            cursor: pointer;
-        }
-
-        label {
-            font-size: .9em;
-        }
-
-        span {
-            font-weight: 800;
-            font-family: "Montserrat", sans-serif;
-            letter-spacing: 1px;
-            font-size: .8em;
-        }
+        flex-direction: column;
+        gap: 0.8em;
     }
 
+    .customCheckbox {
+        display: flex;
+        align-items: center;
+        gap: 0.8em;
+        cursor: pointer;
+        position: relative;
+        font-family: 'Lato', sans-serif;
+        color: var(--light-color-padrao);
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+
+        &:hover {
+           color: #fff;
+           .checkmark {
+               border-color: #fff;
+           }
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+
+            &:checked ~ .checkmark {
+                background-color: var(--light-color-padrao);
+                border-color: var(--light-color-padrao);
+            }
+
+            &:checked ~ .checkmark:after {
+                display: block;
+            }
+        }
+
+        .checkmark {
+            position: relative;
+            height: 20px;
+            width: 20px;
+            background-color: rgba(255, 255, 255, 0.05); /* Escuro translúcido */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+
+            &:after {
+                content: "";
+                position: absolute;
+                display: none;
+                left: 6px;
+                top: 2px;
+                width: 5px;
+                height: 10px;
+                border: solid var(--dark-color-padrao);
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg);
+            }
+        }
+    }
 }

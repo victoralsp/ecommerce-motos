@@ -1,7 +1,6 @@
 import React  from "react";
 import styles from "./IconeMenuLateral.module.scss";
-// import { useState } from "react";
-import { MdOutlineExpandLess } from "react-icons/md";
+import { LuSlidersHorizontal, LuX } from "react-icons/lu";
 
 export default function IconeMenuLateral({ alterarEstadoMenu, menuAberto }) {
 
@@ -10,7 +9,7 @@ export default function IconeMenuLateral({ alterarEstadoMenu, menuAberto }) {
     return (
         <>
             <button className={btnMenuLateral} onClick={alterarEstadoMenu}>
-               <MdOutlineExpandLess/>
+               { menuAberto ? <LuX /> : <LuSlidersHorizontal /> }
             </button>
         </>
     )

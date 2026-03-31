@@ -27,28 +27,26 @@ export default function OpcaoNovaOuUsada({
     <section className={styles.opcaoNovaOuUsada}>
       <h3>Nova/Usada</h3>
 
-      <div>
-        <div>
+      <div className={styles.checkboxGroup}>
+        <label className={styles.customCheckbox}>
+          Novas
           <input
             type="checkbox"
-            id="checkboxNovas"
             checked={novas}
             onChange={toggleNovas}
           />
-          <label htmlFor="checkboxNovas">Novas</label>
-        </div>
-      </div>
+          <span className={styles.checkmark}></span>
+        </label>
 
-      <div>
-        <div>
+        <label className={styles.customCheckbox}>
+          Usadas
           <input
             type="checkbox"
-            id="checkboxUsadas"
             checked={usadas}
             onChange={toggleUsadas}
           />
-          <label htmlFor="checkboxUsadas">Usadas</label>
-        </div>
+          <span className={styles.checkmark}></span>
+        </label>
       </div>
     </section>
   );

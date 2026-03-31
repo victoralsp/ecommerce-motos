@@ -4,29 +4,37 @@
     margin: 0 0 1.5em 0;
 
     h3 {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
         letter-spacing: .5px;
-        margin: 0 0 .5em 0;
+        margin: .5em 0 1em 0;
         font-family: "Montserrat", sans-serif;
+        color: var(--light-color-padrao);
     }
 
     div {
         display: flex;
         justify-content: space-between;
+        gap: 1em;
 
         input {
-            height: 40px;
-            width: 48%;
-            border-radius: 5px;
-            background-color: #cacaca;
-            border: 1px solid #cacaca;
+            height: 45px;
+            width: 100%;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
             outline: none;
-            padding: 1em; 
+            padding: 0 1em; 
+            font-family: "Lato", sans-serif;
+            transition: all 0.3s ease;
 
+            &:focus {
+                border-color: #fff;
+                box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+                background-color: rgba(255, 255, 255, 0.08);
+            }
         }
-        ::-webkit-input-placeholder  { color: #1f1f1f; }
-        input:-moz-placeholder { color: #1f1f1f; }
-        textarea:-moz-placeholder { color: #1f1f1f; }
+        ::-webkit-input-placeholder  { color: rgba(255,255,255,0.4); }
+        input:-moz-placeholder { color: rgba(255,255,255,0.4); }
     }
-
 }
