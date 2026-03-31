@@ -16,31 +16,35 @@ export default function Header( { scrolled } )  {
 
 
     const headerClass = `${styles.header} ${scrolled ? styles.headerScrolled : ''}`
-    const headerClassContainer = `${styles.headerContainer} ${scrolled ? styles.headerContainerScrolled : ''}`
+    const headerClassContainer = `${styles.headerContainer} `
 
   return (
-    <header className={headerClass}>
-        <div className={headerClassContainer}>
-          <Link to="/">
-            <Logo 
-              width="70px"
+    <>
+      <header className={headerClass}>
+          <div className={headerClassContainer}>
+            <Link to="/">
+              <Logo 
+                width="70px"
                 changeScrolled={scrolled}
               />
-          </Link>
-          <NavMenu 
-            isOpen={menuAberto}
-            styleScrolled={scrolled}
+            </Link>
+            <div className={styles.centerButtonContainer}>
+              <BotaoCatalogo
+                styleScrolled={scrolled}
+              />
+            </div>
+            <IconeMenu 
+              onToggleMenu={toggleMenu} 
+              isOpen={menuAberto}
+              styleScrolled={scrolled}
             />
-          <BotaoCatalogo
-            styleScrolled={scrolled}
-          />
-          <IconeMenu 
-          onToggleMenu={toggleMenu} 
+          </div>
+        </header>
+        <NavMenu 
           isOpen={menuAberto}
-          styleScrolled={scrolled}
-          />
-        </div>
-      </header>
+          onToggleMenu={toggleMenu}
+        />
+    </>
   );
 };
 

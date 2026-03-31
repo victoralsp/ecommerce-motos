@@ -12,8 +12,8 @@ export default function IconeMenu({ onToggleMenu, isOpen, styleScrolled }) {
         <button 
             className={styleIconeMenu} 
             onClick={onToggleMenu}
-            aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
-            >{isOpen ?  <CgClose/> : <TbMenuDeep/>}
+            aria-label="Menu"
+            ><TbMenuDeep/>
         </button>
     )
 }

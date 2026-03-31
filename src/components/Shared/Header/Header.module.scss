@@ -2,6 +2,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.centerButtonContainer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .headerContainerScrolled {

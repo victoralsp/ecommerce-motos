@@ -1,131 +1,199 @@
-.NavBar {
-        width: 530px;
-        // padding: .8em 0;
-        background: rgba(34, 34, 34, 0.233);
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-        border-radius: 50px;
-        border: 1px solid rgba(255, 255, 255, 0.055);
-        z-index: 9999999;
-        // box-shadow:
-        //     0 8px 32px rgba(0, 0, 0, 0.1),
-        //     inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        //     inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-        //     inset 0 0 0px 0px rgba(255, 255, 255, 0);
+.navMenuContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999999999999;
+  pointer-events: none; /* Let clicks pass through when hidden */
+}
 
-    .textStyle {
+/* Permitir pointer-events quando o container está aberto */
+.containerOpen {
+  pointer-events: auto;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.overlayOpen {
+  opacity: 1;
+}
+
+.NavBarDrawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background-color: var(--dark-color-padrao); /* Fundo Escuro */
+  transform: translateX(100%); /* For GSAP to animate from */
+  display: flex;
+  flex-direction: column;
+  padding: 2em;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .NavBarDrawer {
+    width: 100%;
+    padding: 1.5em;
+  }
+}
+
+/* Reduz o espaço quando a tela for baixa (ex: celulares paisagem ou muito pequenos) */
+@media screen and (max-height: 700px) {
+  .NavBarDrawer {
+    padding: 1em 1.5em;
+  }
+  .drawerHeader {
+    margin-bottom: 1.5em !important;
+  }
+  .menuLinks {
+    gap: 0.8em !important;
+  }
+  .menuItem a {
+    padding: 0.5em 0 !important;
+  }
+  .socialIcons {
+    margin-top: 1em !important;
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3em;
+
+  .contactBtn {
+    background-color: transparent;
+    border: 1px solid var(--light-color-padrao);
+    color: var(--light-color-padrao);
+    padding: 0.5em 1.5em;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-family: "Lato", sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: var(--light-color-padrao);
+      color: var(--dark-color-padrao);
+    }
+  }
+
+  .closeBtn {
+    background: none;
+    border: none;
+    color: var(--light-color-padrao);
+    font-size: 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.menuLinks {
+  list-style: none;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5em;
+
+  .menuItem {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      font-family: "Lato", sans-serif;
+      font-size: 1.5rem;
+      color: var(--light-color-padrao); /* Texto Claro */
+      font-weight: 400;
+      padding: 1em 0;
+      transition: all 0.3s ease;
+
+      .iconCircle {
         display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
-        padding: .8em 0;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
 
-        li {
-            list-style: none;  
-            
-            a {
-                text-decoration: none;
-                font-family: "Lato", sans-serif;
-                font-size: 1em;
-                color: var(--light-color-padrao);
-                font-weight: 600;
-                display: inline-block;
-                position: relative;
-                transition: 0.5s ease all;
-                
-                
-                &:hover {
-                    color: #fff;
-                    padding: 0 1em;
-                }
-            }
+        .arrowIcon {
+          font-size: 1.2rem;
+          transition: transform 0.3s ease;
         }
-    }
+      }
 
-    .textStylesScrolled  {
-        padding: .5em 0;
+      /* Hover Effects */
+      &:hover {
+        color: #fff;
+        padding-left: 10px;
 
-        li {
-            a {
-                color: var(--black-color-padrao);
+        .iconCircle {
+          border-color: #fff;
+          border-style: solid;
 
-                &:hover {
-                        color: #424242;
-                        padding: 0 1em;
-                    }
-            }
+          .arrowIcon {
+            transform: translateX(3px);
+          }
         }
-}
-
-}
-
-@media screen and (max-width: 600px) {
-    .textStylesScrolled  {
-        padding: .5em 0;
-
-        li {
-            a {
-                color: var(--light-color-padrao) !important;
-
-                &:hover {
-                        color: #424242;
-                        padding: 1em 0;
-                    }
-            }
-        }
+      }
     }
+  }
 }
 
+.socialIcons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+  margin-top: 2em;
+  padding-bottom: 2em; /* Ensure space at the bottom when scrolled */
+  flex-shrink: 0; /* Prevent icons from shrinking */
 
+  a {
+    color: var(--dark-color-padrao);
+    background-color: var(--light-color-padrao);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
 
-@media screen and (min-width: 601px) and (max-width: 800px) {
-    .NavBar {
-        width: 70%;
-        margin: 0 1em;
+    &:hover {
+      transform: translateY(-5px);
+      background-color: #fff;
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
     }
-}
-
-@media screen and (max-width: 600px) {
-    .NavBar {
-       pointer-events: none;
-       opacity: 0;
-       position: absolute;
-       transform: translateX(200px);
-       transition: .8s ease;
-
-       top: 5.6em;
-       right: 0;
-       height: fit-content;
-       width: 100%;
-       border-radius: 0;
-       background: #0c0c0c;
-       backdrop-filter: blur(3px);
-       -webkit-backdrop-filter: blur(0);
-       
-       .textStyle {
-        //    height: 60vh;
-           flex-direction: column;
-           justify-content: space-between;
-           text-align: center;
-           padding: 1em 0;
-
-           a {
-            width: 100%;
-            padding: 1.5em 0;
-
-            &:hover {
-                        color: #424242;
-                        padding: 1.5em 0 !important;
-                    }
-           }
-       }
-       
-}
-
-.NavBar.open {
-        transform: translateX(0px);
-        pointer-events: all;
-        opacity: 1;
-
-      
   }
 }
